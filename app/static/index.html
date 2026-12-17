@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Find personal data, limit who sees it, and answer customer privacy requests.">
+<title>PrivacyLens</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="welcome" hidden>
+  <section class="pitch">
+    <p class="brand"><img src="icon.svg" alt="" width="28" height="28">PrivacyLens</p>
+    <div>
+      <h1>Know where personal data hides. Control who sees it.</h1>
+      <figure class="note">
+        <figcaption>Support note #1, before and after</figcaption>
+        <p>Customer read out Aadhaar <mark>9999 4105 7058</mark> on the call, KYC pending.</p>
+        <p>Customer read out Aadhaar <span class="bar">AADHAAR removed</span> on the call, KYC pending.</p>
+      </figure>
+    </div>
+    <p class="small">Demo project. Every person and number here is invented or a published test value.</p>
+  </section>
+  <section class="entry">
+    <div id="demo" hidden>
+      <h2>Choose a role</h2>
+      <p class="muted">Each role sees the same customers differently. No password needed.</p>
+      <div id="roles"></div>
+      <p class="muted small">All visitors share this demo data. It resets daily. Do not upload real personal data.</p>
+    </div>
+    <details id="password"><summary>Log in with a password</summary>
+      <form id="login">
+        <label>Username <input name="username" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary">Log in</button>
+      </form>
+    </details>
+    <p id="login-error" class="error" role="alert"></p>
+  </section>
+</div>
+<div id="app" hidden>
+  <aside>
+    <p class="brand"><img src="icon.svg" alt="" width="24" height="24">PrivacyLens</p>
+    <nav id="tabs" aria-label="Main"></nav>
+    <div class="account"><span id="who"></span><button id="logout">Log out</button></div>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+</div>
+<dialog id="confirm">
+  <form method="dialog">
+    <h2 id="confirm-title"></h2><p id="confirm-text"></p>
+    <div class="row end"><button value="no" autofocus>Cancel</button><button value="yes" class="danger" id="confirm-yes"></button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<div id="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body></html>
